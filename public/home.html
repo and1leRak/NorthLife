@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en-ZA">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="North Life is your destination for buying, selling, renting and professional property management in South Africa.">
+    <!-- Homepage: introduces the brand and routes visitors to property search, services, and owner enquiries. -->
+
+    <title>North Life | Real Estate & Property Management</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+<div data-include="components/header.html"></div>
+
+<main>
+
+    <!-- Hero and search controls are the main entry point for visitors looking for a property. -->
+    <section class="hero-section" id="home">
+
+        <div class="hero-background">
+
+            <img
+                src="assets/images/guest-booking.jpg"
+                alt="Modern residential architecture"
+            >
+
+        </div>
+
+
+        <div class="hero-overlay"></div>
+
+
+        <div class="hero-content">
+            <h1>
+                Find a Place
+                <br>
+                to Call Home.
+            </h1>
+
+
+            <p>
+                Discover properties, explore opportunities
+                and find the right space for your next chapter.
+            </p>
+
+
+            <!-- PROPERTY SEARCH -->
+
+            <div class="property-search">
+
+                <div class="search-tabs">
+
+                    <button type="button"
+                            class="search-tab active"
+                            data-type="student"
+                            aria-pressed="true">
+
+                        Student
+
+                    </button>
+
+
+                    <button type="button"
+                            class="search-tab"
+                            data-type="rental"
+                            aria-pressed="false">
+
+                        Rental
+
+                    </button>
+
+                    <button type="button"
+                            class="search-tab"
+                            data-type="commercial"
+                            aria-pressed="false">
+
+                        Commercial
+
+                    </button>
+
+                </div>
+
+
+
+                <form class="search-form"
+                      action="search.html"
+                      method="GET">
+
+                    <input type="hidden" id="search-status" name="status" value="">
+
+                    <div class="search-field">
+
+                        <label for="location">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="City, suburb or area"
+                        >
+
+                    </div>
+
+
+
+                    <div class="search-field">
+
+                        <label for="property-type">
+                            Property Type
+                        </label>
+
+                        <select id="property-type" name="type">
+
+                            <option value="">Any property</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="land">Land & Plot</option>
+                            <option value="commercial">Commercial</option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <button type="submit" class="search-button">
+                        Search Properties
+                    </button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Curated sample cards; update their copy, prices, and photos when the business changes listings. -->
+    <section class="featured-section">
+
+        <div class="section-container">
+
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">NORTHLIFE PROPERTY COLLECTION</span>
+                    <h2>Featured properties</h2>
+                    <p>Explore a selection of available homes and accommodation.</p>
+                </div>
+            </div>
+
+            <div class="property-grid">
+
+
+                <!-- PROPERTY 1 -->
+
+                <article class="property-card">
+
+                    <a href="view-property.html" class="property-image">
+
+                        <img
+                            src="assets/images/propert-img/property1/IMG_2714.jpg"
+                            alt="Modern family residence"
+                            loading="lazy"
+                        >
+
+                        <span class="property-status">
+                            For Sale
+                        </span>
+
+                    </a>
+
+
+                    <div class="property-information">
+
+                        <span class="property-location">
+                            Johannesburg, Gauteng
+                        </span>
+
+                        <h3>
+                            Modern Family Residence
+                        </h3>
+
+                        <p class="property-price">
+                            R2 450 000
+                        </p>
+
+
+                        <div class="property-features">
+
+                            <span>3 Bedrooms</span>
+                            <span>2 Bathrooms</span>
+                            <span>2 Garages</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- PROPERTY 2 -->
+
+                <article class="property-card">
+
+                    <a href="view-property.html" class="property-image">
+
+                        <img
+                            src="assets/images/29-park.jpg"
+                            alt="Contemporary apartment"
+                            loading="lazy"
+                        >
+
+                        <span class="property-status rent-status">
+                            To Rent
+                        </span>
+
+                    </a>
+
+
+                    <div class="property-information">
+
+                        <span class="property-location">
+                            Pretoria, Gauteng
+                        </span>
+
+                        <h3>
+                            Contemporary City Apartment
+                        </h3>
+
+                        <p class="property-price">
+                            R12 500 <small>/ month</small>
+                        </p>
+
+
+                        <div class="property-features">
+
+                            <span>2 Bedrooms</span>
+                            <span>1 Bathroom</span>
+                            <span>1 Parking</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- PROPERTY 3 -->
+
+                <article class="property-card">
+
+                    <a href="view-property.html" class="property-image">
+
+                        <img
+                            src="assets/images/propert-img/property1/IMG_2715.jpg"
+                            alt="Contemporary luxury home"
+                            loading="lazy"
+                        >
+
+                        <span class="property-status">
+                            For Sale
+                        </span>
+
+                    </a>
+
+
+                    <div class="property-information">
+
+                        <span class="property-location">
+                            Cape Town, Western Cape
+                        </span>
+
+                        <h3>
+                            Contemporary Luxury Home
+                        </h3>
+
+                        <p class="property-price">
+                            R4 800 000
+                        </p>
+
+
+                        <div class="property-features">
+
+                            <span>4 Bedrooms</span>
+                            <span>3 Bathrooms</span>
+                            <span>2 Garages</span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <a href="more-properties.html" class="view-all-link">
+                    View All Properties →
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Additional property-management services offered by the business. -->
+    <section class="pm-addons" id="services">
+
+            <div class="pm-section-heading">
+
+                <span class="pm-eyebrow">TAILORED PROPERTY SOLUTIONS</span>
+
+                <h2>Additional Services</h2>
+
+                <p>
+                    Need something beyond your selected package?
+                    Add individual services to your management plan.
+                </p>
+
+            </div>
+
+
+            <div class="pm-addon-grid">
+
+                <article class="pm-addon-card">
+
+                    <div class="pm-addon-icon">⌂</div>
+
+                    <h3>Maintenance Support</h3>
+
+                    <p>
+                        Coordination of repairs, contractors
+                        and general property upkeep.
+                    </p>
+
+                    <span>Custom quotation</span>
+
+                </article>
+
+
+                <article class="pm-addon-card">
+
+                    <div class="pm-addon-icon">◎</div>
+
+                    <h3>Professional Photography</h3>
+
+                    <p>
+                        Quality property photography for
+                        marketing and rental listings.
+                    </p>
+
+                    <span>Custom quotation</span>
+
+                </article>
+
+
+                <article class="pm-addon-card">
+
+                    <div class="pm-addon-icon">↗</div>
+
+                    <h3>Market Analysis</h3>
+
+                    <p>
+                        Rental market research and
+                        property performance insights.
+                    </p>
+
+                    <span>Custom quotation</span>
+
+                </article>
+
+
+                <article class="pm-addon-card">
+
+                    <div class="pm-addon-icon">◇</div>
+
+                    <h3>Property Styling</h3>
+
+                    <p>
+                        Presentation and styling assistance
+                        to improve property appeal.
+                    </p>
+
+                    <span>Custom quotation</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    <!-- Owner call-to-action links directly to the property submission form. -->
+    <section class="sell-section">
+
+        <div class="sell-content">
+
+            <span class="section-eyebrow">
+                PROPERTY OWNERS
+            </span>
+
+
+            <h2>
+                Thinking of Selling
+                or Renting Your Property?
+            </h2>
+
+
+            <p>
+                Let North Life help you connect with the right
+                buyers and tenants while making the process
+                straightforward and professional.
+            </p>
+
+
+            <a href="listing-propert.html" class="primary-button">
+                List Your Property
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="management-section">
+
+        <div class="management-container">
+
+
+            <div class="management-image">
+
+                <img
+                    src="assets/images/guest-booking.jpg"
+                    alt="Professionally managed residential property"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+
+            <div class="management-content">
+
+                <span class="section-eyebrow">
+                    BEYOND REAL ESTATE
+                </span>
+
+
+                <h2>
+                    Your Property.
+                    <br>
+                    Our Responsibility.
+                </h2>
+
+
+                <p>
+                    Managing property requires more than just
+                    maintaining buildings. It requires attention,
+                    organisation and professional care.
+                </p>
+
+
+                <p>
+                    North Life provides property management
+                    solutions designed to protect your investment
+                    and simplify property ownership.
+                </p>
+
+
+                <a href="Property-Management.html" class="primary-button">
+                    Explore Property Management
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="contact" id="contact">
+    <!-- Keep your existing Contact Us content here -->
+        <div data-include="components/contact-info.html"></div>
+    </section>
+
+    <div data-include="components/trust-section.html"></div>
+</main>
+<div data-include="components/footer.html"></div>
+<!-- JAVASCRIPT -->
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/cookie-consent.js"></script>
+</body>
+</html>

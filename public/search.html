@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en-ZA">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta name="description" content="North Life is your destination for buying, selling, renting and professional property management in South Africa.">
+        <!-- Legacy search page: contains sample listing cards; keep its content aligned with the live business offering. -->
+
+        <title>North Life | Real Estate & Property Management</title>
+
+        <!-- GOOGLE FONTS -->
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <!-- MAIN CSS -->
+
+        <link rel="stylesheet" href="assets/css/style.css">
+
+    </head>
+    <body>
+
+        <div data-include="components/header.html"></div>
+
+        <main>
+            <main class="listings-page">
+            <div class="section-container">
+            <header class="listings-header">
+                <span class="eyebrow">NORTH LIFE PROPERTY COLLECTION</span>
+                <h1>Find a place to call home.</h1>
+                <p>Explore available properties for sale and rent across South Africa.</p>
+            </header>
+
+            <section class="listing-filter-panel" aria-label="Filter properties">
+                <form class="listing-filter-form" id="listing-filter-form">
+                    <div class="filter-field">
+                        <label for="filter-status">Looking to</label>
+                        <select id="filter-status" name="status">
+                            <option value="">Buy or Rent</option>
+                            <option value="sale">Buy</option>
+                            <option value="rent">Rent</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-type">Property type</label>
+                        <select id="filter-type" name="type">
+                            <option value="">All properties</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="land">Land & Plot</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-location">Location</label>
+                        <input id="filter-location" name="location" type="search" placeholder="City, suburb or area">
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-min-price">Minimum budget (R)</label>
+                        <input id="filter-min-price" name="min_price" type="number" min="0" step="50000" placeholder="No minimum">
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filter-max-price">Maximum budget (R)</label>
+                        <input id="filter-max-price" name="max_price" type="number" min="0" step="50000" placeholder="No maximum">
+                    </div>
+
+                    <button class="filter-submit" type="submit">Apply Filters</button>
+                </form>
+            </section>
+
+            <div class="results-toolbar">
+                <p class="results-count" id="results-count" aria-live="polite">Showing <strong>3</strong> properties</p>
+                <label class="sort-control" for="sort-properties">
+                    Sort by
+                    <select id="sort-properties">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: low to high</option>
+                        <option value="price-high">Price: high to low</option>
+                    </select>
+                </label>
+            </div>
+
+            <section class="property-grid listing-grid" id="property-results" aria-label="Property results">
+                <article class="property-card" data-status="sale" data-type="house" data-location="Johannesburg Gauteng" data-price="2450000">
+                    <a href="view-property.html" class="property-image">
+                        <img src="assets/images/propert-img/property1/IMG_2714.jpg" alt="Modern family residence" loading="lazy">
+                        <span class="property-status">For Sale</span>
+                    </a>
+                    <div class="property-information">
+                        <span class="property-location">Johannesburg, Gauteng</span>
+                        <h3>Modern Family Residence</h3>
+                        <p class="property-price">R2 450 000</p>
+                        <div class="property-features">
+                            <span>3 Bedrooms</span><span>2 Bathrooms</span><span>2 Garages</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="property-card" data-status="rent" data-type="apartment" data-location="Pretoria Gauteng" data-price="12500">
+                    <a href="view-property.html" class="property-image">
+                        <img src="assets/images/29-park.jpg" alt="Contemporary apartment" loading="lazy">
+                        <span class="property-status rent-status">To Rent</span>
+                    </a>
+                    <div class="property-information">
+                        <span class="property-location">Pretoria, Gauteng</span>
+                        <h3>Contemporary City Apartment</h3>
+                        <p class="property-price">R12 500 <small>/ month</small></p>
+                        <div class="property-features">
+                            <span>2 Bedrooms</span><span>1 Bathroom</span><span>1 Parking</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="property-card" data-status="sale" data-type="house" data-location="Cape Town Western Cape" data-price="4800000">
+                    <a href="view-property.html" class="property-image">
+                        <img src="assets/images/propert-img/property1/IMG_2715.jpg" alt="Contemporary luxury home" loading="lazy">
+                        <span class="property-status">For Sale</span>
+                    </a>
+                    <div class="property-information">
+                        <span class="property-location">Cape Town, Western Cape</span>
+                        <h3>Contemporary Luxury Home</h3>
+                        <p class="property-price">R4 800 000</p>
+                        <div class="property-features">
+                            <span>4 Bedrooms</span><span>3 Bathrooms</span><span>2 Garages</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <div class="no-results" id="no-results">
+                <h2>No properties found</h2>
+                <p>Try changing your filters or widening your budget range.</p>
+            </div>
+            </div>
+
+            <section class="contact" id="contact">
+            <!-- Keep your existing Contact Us content here -->
+                <div data-include="components/contact-info.html"></div>
+            </section>
+        </main>
+
+        <!-- JAVASCRIPT -->
+        <div data-include="components/footer.html"></div>
+        <script src="assets/js/components.js"></script>
+        <script src="assets/js/cookie-consent.js"></script>
+
+    </body>
+</html>

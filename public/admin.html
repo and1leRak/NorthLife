@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="NorthLife property listing administration.">
+    <!-- Private-facing dashboard shell; assets/js/admin.js talks to the protected API in server/server.js. -->
+    <title>Property Admin | NorthLife</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-page">
+    <header class="admin-topbar">
+        <a class="admin-brand" href="home.html">
+            <img src="assets/images/logo.png" alt="NorthLife">
+            <span>Property Admin</span>
+        </a>
+        <div class="admin-topbar-actions">
+            <a href="home.html">View website</a>
+            <button type="button" id="logout-button" hidden>Sign out</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <!-- Visible until the server confirms a valid administrator session. -->
+        <section class="admin-login-panel" id="login-panel" aria-labelledby="login-heading">
+            <span class="section-eyebrow">NORTHLIFE ADMIN</span>
+            <h1 id="login-heading">Sign in to manage listings</h1>
+            <p>Use the admin credentials configured on the server.</p>
+            <form id="login-form">
+                <label for="admin-username">Username</label>
+                <input id="admin-username" name="username" type="text" autocomplete="username" required>
+                <label for="admin-password">Password</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+                <button class="primary-button" type="submit">Sign in</button>
+            </form>
+            <p class="admin-feedback" id="login-feedback" role="alert" hidden></p>
+        </section>
+
+        <!-- Authenticated view: totals, filters, feedback, and listing cards are filled by admin.js. -->
+        <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="dashboard-heading">
+            <div class="admin-page-heading">
+                <div>
+                    <span class="section-eyebrow">PROPERTY MANAGEMENT</span>
+                    <h1 id="dashboard-heading">Listing submissions</h1>
+                    <p>Review incoming listings, record progress, and keep owner contact details together.</p>
+                </div>
+                <button class="admin-refresh-button" type="button" id="refresh-button">Refresh</button>
+            </div>
+
+            <div class="admin-stats" aria-label="Listing totals">
+                <article class="admin-stat"><span>All submissions</span><strong id="stat-total">0</strong></article>
+                <article class="admin-stat"><span>Pending</span><strong id="stat-pending">0</strong></article>
+                <article class="admin-stat"><span>In review</span><strong id="stat-reviewing">0</strong></article>
+                <article class="admin-stat"><span>Listed</span><strong id="stat-listed">0</strong></article>
+                <article class="admin-stat"><span>Declined</span><strong id="stat-declined">0</strong></article>
+            </div>
+
+            <form class="admin-filters" id="listing-filters">
+                <div>
+                    <label for="status-filter">Status</label>
+                    <select id="status-filter" name="status">
+                        <option value="">All statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="reviewing">In review</option>
+                        <option value="listed">Listed</option>
+                        <option value="declined">Declined</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="search-filter">Search</label>
+                    <input id="search-filter" name="q" type="search" placeholder="Title, location, owner or phone">
+                </div>
+                <button class="primary-button" type="submit">Apply filters</button>
+            </form>
+
+            <p class="admin-dashboard-feedback" id="dashboard-feedback" role="status" aria-live="polite" hidden></p>
+            <p class="admin-workflow-note">“Listed” records that you have published the property yourself; approving a submission here does not automatically add it to the public listings.</p>
+            <div class="admin-listings" id="admin-listings" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div id="cookie-controls-root"></div>
+    <script src="assets/js/cookie-consent.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

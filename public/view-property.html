@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="North Life is your destination for buying, selling, renting and professional property management in South Africa.">
+    <!-- Detail page for one example property; gallery controls are wired by assets/js/property-gallery.js. -->
+
+    <title>North Life | Real Estate & Property Management</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <main>
+
+        <div data-include="components/header.html"></div>
+
+            <!-- PROPERTY IMAGE GALLERY -->
+            <section class="property-gallery-section">
+                <div class="page-spacer"></div>
+
+                <div class="property-gallery-container">
+
+                    <div class="property-gallery">
+
+                        <!-- MAIN IMAGE -->
+                        <div class="gallery-main">
+
+                            <img
+                                id="mainPropertyImage"
+                                src="assets/images/propert-img/property1/IMG_2714.jpg"
+                                alt="Main property photograph"
+                            >
+
+                            <div class="gallery-image-count" id="galleryImageCount">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>1 / 4</span>
+                            </div>
+
+                            <!-- MOBILE / IMAGE NAVIGATION -->
+                            <button class="gallery-arrow gallery-prev"
+                                    type="button"
+                                    id="galleryPrev"
+                                    aria-label="Previous image">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+
+                            <button class="gallery-arrow gallery-next"
+                                    type="button"
+                                    id="galleryNext"
+                                    aria-label="Next image">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                        <!-- DESKTOP SIDE IMAGES -->
+                        <div class="gallery-side">
+
+                            <button class="gallery-side-image active"
+                                    type="button"
+                                    data-index="1"
+                                    aria-label="View property image 2">
+                                <img src="assets/images/propert-img/property1/IMG_2715.jpg"
+                                    alt="Property photograph 2">
+                            </button>
+
+                            <button class="gallery-side-image"
+                                    type="button"
+                                    data-index="2"
+                                    aria-label="View property image 3">
+                                <img src="assets/images/propert-img/property1/IMG_2716.jpg"
+                                    alt="Property photograph 3">
+                            </button>
+
+                            <button class="gallery-side-image"
+                                    type="button"
+                                    data-index="3"
+                                    aria-label="View property image 4">
+                                <img src="assets/images/propert-img/property1/IMG_2717.jpg"
+                                    alt="Property photograph 4">
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- THUMBNAIL PREVIEWS -->
+                    <div class="gallery-thumbnails" id="galleryThumbnails">
+
+                        <button class="gallery-thumbnail active"
+                                type="button"
+                                data-index="0"
+                                aria-label="View property image 1">
+                            <img src="assets/images/propert-img/property1/IMG_2714.jpg"
+                                alt="Property thumbnail 1">
+                        </button>
+
+                        <button class="gallery-thumbnail"
+                                type="button"
+                                data-index="1"
+                                aria-label="View property image 2">
+                            <img src="assets/images/propert-img/property1/IMG_2715.jpg"
+                                alt="Property thumbnail 2">
+                        </button>
+
+                        <button class="gallery-thumbnail"
+                                type="button"
+                                data-index="2"
+                                aria-label="View property image 3">
+                            <img src="assets/images/propert-img/property1/IMG_2716.jpg"
+                                alt="Property thumbnail 3">
+                        </button>
+
+                        <button class="gallery-thumbnail"
+                                type="button"
+                                data-index="3"
+                                aria-label="View property image 4">
+                            <img src="assets/images/propert-img/property1/IMG_2717.jpg"
+                                alt="Property thumbnail 4">
+                        </button>
+
+                    </div>
+
+                    <!-- VIEW ALL PHOTOS -->
+                    <div class="gallery-footer">
+
+                        <button type="button"
+                                class="view-all-photos"
+                                id="openGallery">
+                            <i class="fa-solid fa-images"></i>
+                            View All Photos
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FULL SCREEN GALLERY -->
+            <div class="gallery-lightbox"
+                id="galleryLightbox"
+                aria-hidden="true">
+
+                <div class="lightbox-header">
+                    <span id="lightboxCounter">1 / 4</span>
+
+                    <button type="button"
+                            id="closeGallery"
+                            class="lightbox-close"
+                            aria-label="Close gallery">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <button type="button"
+                        class="lightbox-arrow lightbox-prev"
+                        id="lightboxPrev"
+                        aria-label="Previous photo">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <img id="lightboxImage"
+                    src="assets/images/propert-img/property1/IMG_2714.jpg"
+                    alt="Property photograph">
+
+                <button type="button"
+                        class="lightbox-arrow lightbox-next"
+                        id="lightboxNext"
+                        aria-label="Next photo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+    
+        
+        <section class="view-property">
+
+            <div class="view-property-container">
+
+                <!-- PROPERTY IMAGE GALLERY -->
+
+                <!-- PROPERTY NAME -->
+                <h3 class="name">Modern Residential Property</h3>
+
+                <!-- PROPERTY LOCATION -->
+                <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>123 Main Street, Universitas, Bloemfontein</span>
+                </p>
+
+                <!-- PROPERTY SUMMARY -->
+                <div class="info">
+
+                    <p><i class="fas fa-bed"></i> 3 Bedrooms</p>
+                    <p><i class="fas fa-bath"></i> 2 Bathrooms</p>
+                    <p><i class="fas fa-ruler-combined"></i> 1,500 sq ft</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Universitas</p>
+
+                </div>
+
+                <!-- PROPERTY DESCRIPTION -->
+                <h3 class="title">Property Description</h3>
+
+                <div class="description">
+                    <p>
+                        This modern residential property offers comfortable
+                        living spaces in a convenient location. It features
+                        spacious bedrooms, well-maintained bathrooms and
+                        access to essential amenities.
+                    </p>
+                </div>
+
+                <!-- PROPERTY DETAILS -->
+                <h3 class="title">Property Details</h3>
+
+                <div class="flex">
+
+                    <div class="box">
+                        <p><i>Rooms:</i><span>2 BHK</span></p>
+                        <p><i>Deposit amount:</i><span>R0</span></p>
+                        <p><i>Status:</i><span>Ready to move</span></p>
+                        <p><i>Bedrooms:</i><span>3</span></p>
+                        <p><i>Bathrooms:</i><span>2</span></p>
+                        <p><i>Balcony:</i><span>1</span></p>
+                    </div>
+
+                    <div class="box">
+                        <p><i>Carpet area:</i><span>750 sq ft</span></p>
+                        <p><i>Age:</i><span>3 years</span></p>
+                        <p><i>Room floor:</i><span>3</span></p>
+                        <p><i>Total floors:</i><span>22</span></p>
+                        <p><i>Furnished:</i><span>Semi-furnished</span></p>
+                        <p><i>Loan:</i><span>Available</span></p>
+                    </div>
+
+                </div>
+
+                <!-- PROPERTY AMENITIES -->
+                <h3 class="title">Amenities</h3>
+
+                <div class="flex">
+
+                    <div class="box">
+                        <p>Lifts<i class="fas fa-check"></i><span></span></p>
+                        <p>Security guards<i class="fas fa-check"></i><span></span></p>
+                        <p>Playground<i class="fas fa-times"></i><span></span></p>
+                        <p>Gardens<i class="fas fa-check"></i><span></span></p>
+                        <p>Water supply<i class="fas fa-check"></i><span></span></p>
+                        <p>Power backup<i class="fas fa-check"></i><span></span></p>
+                    </div>
+
+                    <div class="box">
+                        <p>Parking area<i class="fas fa-check"></i><span></span></p>
+                        <p>Gym<i class="fas fa-times"></i><span></span></p>
+                        <p>Shopping mall<i class="fas fa-check"></i><span></span></p>
+                        <p>Hospital<i class="fas fa-check"></i><span></span></p>
+                        <p>Schools<i class="fas fa-check"></i><span></span></p>
+                        <p>Market area<i class="fas fa-check"></i><span></span></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div data-include="components/trust-section.html"></div>
+
+        <section class="contact" id="contact">
+        <!-- Keep your existing Contact Us content here -->
+            <div data-include="components/contact-info.html"></div>
+        </section>
+
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/property-gallery.js"></script>
+    <script src="assets/js/cookie-consent.js"></script>
+
+
+</body>
+</html>

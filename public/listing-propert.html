@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Send your property details to NorthLife to be listed for rent or sale.">
+    <!-- Owner intake page: validates property/contact fields in the browser, then submits them to the Node API. -->
+    <title>List Your Property | NorthLife</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="listing-intake-page">
+    <div data-include="components/header.html"></div>
+
+    <main class="listing-intake section-container">
+        <header class="listing-intake-heading">
+            <span class="section-eyebrow">PROPERTY OWNERS</span>
+            <h1>List your property with NorthLife</h1>
+            <p>Share the details below and we’ll help connect your property with the right people.</p>
+        </header>
+
+        <p class="listing-feedback" id="listing-feedback" role="status" aria-live="polite" hidden></p>
+
+        <!-- Keep these input names in sync with the JSON mapping below and validateListing() in server/server.js. -->
+        <form class="listing-intake-form" id="property-listing-form">
+            <fieldset>
+                <legend>Property details</legend>
+                <div class="listing-form-grid">
+                    <div class="listing-form-field">
+                        <label for="listing-title">Listing title <span aria-hidden="true">*</span></label>
+                        <input id="listing-title" name="title" type="text" required maxlength="100" placeholder="e.g. Sunny 2-bedroom apartment">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-purpose">Listing type <span aria-hidden="true">*</span></label>
+                        <select id="listing-purpose" name="purpose" required>
+                            <option value="">Choose one</option>
+                            <option value="sale">For sale</option>
+                            <option value="rent">For rent</option>
+                            <option value="student">Student accommodation</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-property-type">Property type <span aria-hidden="true">*</span></label>
+                        <select id="listing-property-type" name="propertyType" required>
+                            <option value="">Choose one</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="house">House</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="room">Room</option>
+                            <option value="commercial">Commercial</option>
+                            <option value="land">Land</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-location">Suburb, city and province <span aria-hidden="true">*</span></label>
+                        <input id="listing-location" name="location" type="text" required maxlength="120" placeholder="e.g. Universitas, Bloemfontein, Free State">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-price">Price (R) <span aria-hidden="true">*</span></label>
+                        <input id="listing-price" name="price" type="number" min="0" step="1" required placeholder="e.g. 8500">
+                        <small>Enter the monthly amount for rentals or the asking price for a sale.</small>
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-size">Floor area (m²)</label>
+                        <input id="listing-size" name="size" type="number" min="0" step="1" placeholder="Optional">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-bedrooms">Bedrooms</label>
+                        <input id="listing-bedrooms" name="bedrooms" type="number" min="0" step="1" placeholder="Optional">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-bathrooms">Bathrooms</label>
+                        <input id="listing-bathrooms" name="bathrooms" type="number" min="0" step="1" placeholder="Optional">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="listing-parking">Parking spaces</label>
+                        <input id="listing-parking" name="parking" type="number" min="0" step="1" placeholder="Optional">
+                    </div>
+                    <div class="listing-form-field listing-form-field-full">
+                        <label for="listing-description">Property description <span aria-hidden="true">*</span></label>
+                        <textarea id="listing-description" name="description" rows="5" required maxlength="1500" placeholder="Describe the property, key features, availability and any requirements."></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Your contact details</legend>
+                <div class="listing-form-grid">
+                    <div class="listing-form-field">
+                        <label for="owner-name">Your name <span aria-hidden="true">*</span></label>
+                        <input id="owner-name" name="ownerName" type="text" autocomplete="name" required maxlength="100">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="owner-phone">Phone number <span aria-hidden="true">*</span></label>
+                        <input id="owner-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="e.g. 069 146 2849">
+                    </div>
+                    <div class="listing-form-field">
+                        <label for="owner-email">Email address</label>
+                        <input id="owner-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Optional">
+                    </div>
+                    <div class="listing-form-field">
+                        <span class="listing-form-label">Property photos</span>
+                        <small>Photos aren’t uploaded with this form. You can <a href="https://wa.me/27691462849" target="_blank" rel="noopener noreferrer">send photos to NorthLife on WhatsApp</a> after submitting.</small>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="listing-submit-area">
+                <p>Your property details will be saved as a pending listing for NorthLife to review.</p>
+                <button class="primary-button" type="submit">Submit property for review</button>
+            </div>
+        </form>
+    </main>
+
+    <div data-include="components/footer.html"></div>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/cookie-consent.js"></script>
+    <!-- Convert the form to the API's field names, show a reference on success, and keep errors visible. -->
+    <script>
+        document.getElementById("property-listing-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const data = new FormData(form);
+            const submitButton = form.querySelector('button[type="submit"]');
+            const feedback = document.getElementById("listing-feedback");
+            const asOptionalNumber = (name) => data.get(name) === "" ? null : Number(data.get(name));
+
+            submitButton.disabled = true;
+            feedback.hidden = true;
+
+            try {
+                const response = await fetch("/api/listings", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        title: data.get("title"),
+                        purpose: data.get("purpose"),
+                        propertyType: data.get("propertyType"),
+                        location: data.get("location"),
+                        price: Number(data.get("price")),
+                        sizeSqm: asOptionalNumber("size"),
+                        bedrooms: asOptionalNumber("bedrooms"),
+                        bathrooms: asOptionalNumber("bathrooms"),
+                        parking: asOptionalNumber("parking"),
+                        description: data.get("description"),
+                        ownerName: data.get("ownerName"),
+                        phone: data.get("phone"),
+                        email: data.get("email")
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Your listing could not be submitted.");
+
+                form.reset();
+                feedback.classList.remove("listing-feedback-error");
+                feedback.textContent = `Thank you. Your listing has been received for review (reference #${result.id}).`;
+                feedback.hidden = false;
+            } catch (error) {
+                feedback.classList.add("listing-feedback-error");
+                feedback.textContent = error.message || "Could not reach NorthLife. Please try again.";
+                feedback.hidden = false;
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

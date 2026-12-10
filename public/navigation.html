@@ -1,0 +1,70 @@
+<!-- Mobile-only navigation fragment fetched and appended by assets/js/navigation.js. -->
+<style>
+    .mobile-bottom-nav {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+        .mobile-bottom-nav {
+            position: fixed;
+            z-index: 99999;
+            left: 50%;
+            bottom: calc(18px + env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: min(88%, 340px);
+            height: 68px;
+            padding: 0 15px;
+            background: var(--primary);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translate(-50%, 25px);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+        }
+
+        .mobile-bottom-nav.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+        }
+
+        .mobile-bottom-nav .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 19px;
+            text-decoration: none;
+            border-radius: 50%;
+        }
+
+        .mobile-bottom-nav .mobile-nav-item.active {
+            color: var(--text-dark);
+            background: var(--accent);
+        }
+
+        body {
+            padding-bottom: 105px;
+        }
+    }
+</style>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="#home" class="mobile-nav-item" aria-label="Home">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+    </a>
+    <a href="#services" class="mobile-nav-item" aria-label="Services">
+        <i class="fa-solid fa-building" aria-hidden="true"></i>
+    </a>
+    <a href="#contact" class="mobile-nav-item" aria-label="Contact">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+    </a>
+</nav>
